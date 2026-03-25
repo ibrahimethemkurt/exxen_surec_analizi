@@ -15,6 +15,15 @@ const config: Config = {
         "exxen-gold": "#FFCC04",
         "exxen-white": "#ffffff",
       },
+      keyframes: {
+        'logo-breathe': {
+          '0%, 100%': { transform: 'scale(1)' },
+          '50%': { transform: 'scale(1.04)' },
+        },
+      },
+      animation: {
+        'logo-breathe': 'logo-breathe 3s ease-in-out infinite',
+      },
     },
   },
   plugins: [],

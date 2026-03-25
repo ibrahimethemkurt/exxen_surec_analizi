@@ -1,29 +1,107 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import Image from 'next/image';
 
 export default function Home() {
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
+  const mainRef = useRef<HTMLDivElement>(null);
+
+  const scrollToSection = useCallback((id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }, []);
+
+  const scrollToEnd = useCallback(() => {
+    if (mainRef.current) {
+      mainRef.current.scrollTo({ top: mainRef.current.scrollHeight, behavior: 'smooth' });
+    }
+  }, []);
   return (
-    <main className="snap-y snap-mandatory h-screen w-full overflow-y-scroll overflow-x-hidden bg-[#231F20] selection:bg-[#FFCC04] selection:text-[#231F20] font-sans transition-all duration-700">
+    <main ref={mainRef} className="snap-y snap-mandatory h-screen w-full overflow-y-scroll overflow-x-hidden bg-[#231F20] selection:bg-[#FFCC04] selection:text-[#231F20] font-sans transition-all duration-700">
       
+      {/* Global Animated Mesh Gradient Blobs — fixed across all sections */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        {/* Blob 1 — Large center-ish, warm gold */}
+        <div
+          className="absolute rounded-full animate-blob-1"
+          style={{
+            width: '500px',
+            height: '500px',
+            background: 'radial-gradient(circle, rgba(255,204,4,0.246) 0%, rgba(255,180,0,0.106) 40%, transparent 70%)',
+            filter: 'blur(121px)',
+            top: '30%',
+            left: '35%',
+          }}
+        />
+        {/* Blob 2 — Smaller, upper-right drift */}
+        <div
+          className="absolute rounded-full animate-blob-2"
+          style={{
+            width: '350px',
+            height: '350px',
+            background: 'radial-gradient(circle, rgba(255,204,4,0.176) 0%, rgba(255,170,0,0.07) 45%, transparent 70%)',
+            filter: 'blur(107px)',
+            top: '15%',
+            right: '20%',
+          }}
+        />
+        {/* Blob 3 — Bottom-left accent */}
+        <div
+          className="absolute rounded-full animate-blob-3"
+          style={{
+            width: '400px',
+            height: '400px',
+            background: 'radial-gradient(circle, rgba(255,204,4,0.14) 0%, rgba(255,190,0,0.056) 50%, transparent 70%)',
+            filter: 'blur(133px)',
+            bottom: '10%',
+            left: '15%',
+          }}
+        />
+        {/* Blob 4 — Subtle deep amber, slow orbit */}
+        <div
+          className="absolute rounded-full animate-blob-4"
+          style={{
+            width: '300px',
+            height: '300px',
+            background: 'radial-gradient(circle, rgba(255,190,0,0.123) 0%, rgba(200,150,0,0.042) 50%, transparent 70%)',
+            filter: 'blur(96px)',
+            top: '55%',
+            right: '30%',
+          }}
+        />
+      </div>
+
+      {/* Global Grain / Noise Texture Layer */}
+      <div className="fixed inset-0 pointer-events-none z-[1] opacity-[0.035]">
+        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <filter id="heroGrain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#heroGrain)" />
+        </svg>
+      </div>
+
       {/* ------------------------------------------------------------------ */}
       {/* SCREEN 1: THE INTRO HERO */}
       {/* ------------------------------------------------------------------ */}
-      <section className="h-screen w-full snap-start flex flex-col items-center justify-center relative p-8">
+      <section className="h-screen w-full snap-start flex flex-col items-center justify-center relative p-8 overflow-hidden">
+
         <div className="flex flex-col items-center justify-center w-full max-w-5xl text-center z-10">
           
-          {/* Logo - Zero Glow, Dominant */}
-          <Image
-            src="/exxen-logo.png"
-            alt="Exxen Resmi Logo"
-            width={600}
-            height={200}
-            quality={100}
-            className="w-[300px] md:w-[600px] h-auto object-contain mb-8 outline-none border-none shadow-none ring-0"
-            priority
-          />
+          {/* Logo - Breathing Scale + Hover Glow */}
+          <div className="group cursor-pointer">
+            <Image
+              src="/exxen-logo.png"
+              alt="Exxen Resmi Logo"
+              width={600}
+              height={200}
+              quality={100}
+              className="w-[300px] md:w-[600px] h-auto object-contain mb-8 outline-none border-none ring-0 animate-logo-breathe transition-all duration-500 group-hover:drop-shadow-[0_0_24px_rgba(255,204,4,0.36)] group-hover:brightness-110"
+              priority
+            />
+          </div>
           
           {/* Title */}
           <h1 className="text-4xl md:text-5xl font-extrabold text-exxen-white tracking-wider mt-4 uppercase shadow-none">
@@ -35,13 +113,33 @@ export default function Home() {
             Exxen, Türkiye’nin en büyük dijital platformlarından biri olarak, <span className="text-exxen-gold font-medium">kullanıcı deneyimini</span> ve <span className="text-exxen-gold font-medium">operasyonel verimliliğini</span> artırmak amacıyla kapsamlı bir süreç analizi gerçekleştirmektedir. Bu çalışma, <span className="text-exxen-gold font-medium">mevcut iş akışlarını</span> incelemeyi, <span className="text-exxen-gold font-medium">verimliliği artırmayı</span> ve <span className="text-exxen-gold font-medium">müşteri memnuniyetini</span> maksimize etmeyi hedeflemektedir.
           </p>
           
+          {/* CTA Buttons */}
+          <div className="flex flex-row items-center gap-6 mt-10">
+            {/* Biz kimiz? — Filled Yellow */}
+            <button
+              onClick={() => scrollToSection('section-node-ps')}
+              className="flex items-center gap-2.5 bg-[#FFCC04] text-[#231F20] font-bold text-base tracking-wide px-8 py-3.5 rounded-lg shadow-none hover:brightness-110 hover:scale-105 transition-all duration-300 cursor-pointer uppercase"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              Biz Kimiz?
+            </button>
+            {/* Finale Geç — Yellow Outline */}
+            <button
+              onClick={scrollToEnd}
+              className="flex items-center gap-2.5 bg-transparent text-[#FFCC04] font-bold text-base tracking-wide px-8 py-3.5 rounded-lg border-2 border-[#FFCC04] shadow-none hover:bg-[#FFCC04]/10 hover:scale-105 transition-all duration-300 cursor-pointer uppercase"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
+              Finale Geç
+            </button>
+          </div>
+          
         </div>
       </section>
 
       {/* ------------------------------------------------------------------ */}
       {/* SCREEN 2: THE NODE PS REVEAL */}
       {/* ------------------------------------------------------------------ */}
-      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-24 pb-12 px-8 bg-[#231F20]">
+      <section id="section-node-ps" className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-24 pb-12 px-8">
         
         {/* Deep Header Identity */}
         <h2 className="text-5xl md:text-7xl font-extrabold text-exxen-white tracking-wider mb-2 shadow-none">
@@ -76,7 +174,7 @@ export default function Home() {
       {/* ------------------------------------------------------------------ */}
       {/* SCREEN 2.5: COMPANY INTRODUCTION */}
       {/* ------------------------------------------------------------------ */}
-      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-24 pb-32 px-8 bg-[#231F20]">
+      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-24 pb-32 px-8">
         
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -159,7 +257,7 @@ export default function Home() {
       {/* ------------------------------------------------------------------ */}
       {/* SCREEN 3: STRATEGIC VISION */}
       {/* ------------------------------------------------------------------ */}
-      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-24 pb-32 px-8 bg-[#231F20]">
+      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-24 pb-32 px-8">
         
         <h2 className="text-4xl md:text-5xl font-extrabold text-[#FFCC04] tracking-widest mb-16 text-center shadow-none uppercase">
           STRATEJİK VİZYON
@@ -193,7 +291,7 @@ export default function Home() {
       {/* ------------------------------------------------------------------ */}
       {/* SCREEN 4: SWOT ANALYSIS */}
       {/* ------------------------------------------------------------------ */}
-      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-24 pb-32 px-8 bg-[#231F20]">
+      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-24 pb-32 px-8">
         <h2 className="text-4xl md:text-5xl font-extrabold text-[#FFCC04] tracking-widest mb-16 text-center shadow-none uppercase">
           SWOT ANALİZİ
         </h2>
@@ -264,7 +362,7 @@ export default function Home() {
       {/* ------------------------------------------------------------------ */}
       {/* SCREEN 5: TOWS MATRIX (NO BLUR, IMAGE REPLICA) */}
       {/* ------------------------------------------------------------------ */}
-      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-24 pb-32 px-8 bg-[#231F20]">
+      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-24 pb-32 px-8">
         
         <div className="flex flex-col items-center mb-16 relative z-20">
           <h2 className="text-[#FFCC04] text-4xl md:text-5xl font-black tracking-widest shadow-none">
