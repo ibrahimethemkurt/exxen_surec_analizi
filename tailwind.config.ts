@@ -11,6 +11,9 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        "exxen-black": "#231F20",
+        "exxen-gold": "#FFCC04",
+        "exxen-white": "#ffffff",
       },
     },
   },
