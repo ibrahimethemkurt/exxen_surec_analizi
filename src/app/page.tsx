@@ -300,11 +300,26 @@ export default function Home() {
             onMouseEnter={() => setHoveredCard('STRENGTHS')}
             onMouseLeave={() => setHoveredCard(null)}
             items={[
-              `Acunmedya ekosisteminin g\u00fcc\u00fc`,
+              `Acunmedya Ekosisteminin G\u00fcc\u00fc`,
               `\u00c7evik Karar Mekanizmas\u0131`,
               `Yerellik RT\u00dcK`,
               `Haz\u0131r Pazar Pay\u0131 Olan Kitlenin Platforma \u00c7ekilmesi`
             ]}
+            tooltips={{
+              0: {
+                countries: ['T\u00fcrkiye', 'Meksika', 'ABD', 'Dominik Cumhuriyeti', 'Hollanda', '\u00c7ekya', 'Slovenya', 'Slovakya', 'Macaristan', 'Romanya', 'Yunanistan', 'S\u0131rbistan', 'H\u0131rvatistan', 'Bulgaristan', 'Almanya'],
+                source: 'https://www.acunmedya.com/tr'
+              },
+              3: {
+                stats: [
+                  { target: 4, suffix: '', label: 'K\u0131ta' },
+                  { target: 15, suffix: '', label: '\u00dclke' },
+                  { target: 150, suffix: 'M+', label: '\u0130zleyici' },
+                  { target: 5000, suffix: '+', label: 'Y\u0131ll\u0131k Yay\u0131n Saati' },
+                ],
+                source: 'https://www.acunmedya.com/tr'
+              }
+            }}
           />
           <SwotCard
             title="WEAKNESS"
@@ -319,6 +334,64 @@ export default function Home() {
               `Fiyatland\u0131rma`,
               `\u0130\u00e7erik Kalitesinin Belli Bir Standarta Uymamas\u0131 ve \u0130\u00e7erik Yetersizli\u011fi`
             ]}
+            tooltips={{
+              0: {
+                image: '/sikeyetvar.png',
+                title: 'Teknik Altyap\u0131 Yetersizli\u011fi',
+                objectFit: 'contain',
+                maxHeight: '340px',
+                padding: '24px',
+                source: 'https://www.sikayetvar.com/exxen'
+              },
+              1: {
+                image: '/hata.png',
+                title: '\u00d6deme Sistemi Hatalar\u0131',
+                objectFit: 'contain',
+                maxHeight: '340px',
+                padding: '24px',
+                source: 'https://www.sikayetvar.com/exxen'
+              },
+              2: {
+                title: 'Ayl\u0131k Abonelik Fiyatlar\u0131 (TL)',
+                pricing: [
+                  { platform: 'Amazon Prime', plan: 'Ayl\u0131k', price: 39.00 },
+                  { platform: 'BluTV', plan: 'Ayl\u0131k', price: 99.90 },
+                  { platform: 'Gain', plan: 'Ayl\u0131k', price: 149.00 },
+                  { platform: 'Netflix', plan: 'Temel', price: 149.99 },
+                  { platform: 'Disney+', plan: 'Ayl\u0131k', price: 164.90 },
+                  { platform: 'TV+', plan: 'Ayl\u0131k', price: 169.99 },
+                  { platform: 'Exxen', plan: 'Reklaml\u0131', price: 193.00, isExxen: true },
+                  { platform: 'Netflix', plan: 'Standart', price: 229.99 },
+                  { platform: 'Exxen', plan: 'Reklams\u0131z', price: 268.50, isExxen: true },
+                  { platform: 'Netflix', plan: 'Premium', price: 299.99 }
+                ],
+                source: 'https://pasajblog.turkcell.com.tr/dijital-platformlarin-guncel-uyelik-ucretleri-ocak-2025/'
+              },
+              3: {
+                title: 'IMDB Puan Da\u011f\u0131l\u0131m\u0131 (Kalite Dengesizli\u011fi)',
+                ratings: [
+                  { name: 'Leyla ile Mecnun', score: 9.3 },
+                  { name: 'Gibi', score: 9.0 },
+                  { name: 'H\u00fck\u00fcms\u00fcz', score: 7.0 },
+                  { name: '\u0130lgin\u00e7 Baz\u0131 Olaylar', score: 6.6 },
+                  { name: 'A\u015fk Kumard\u0131r', score: 6.4 },
+                  { name: '\u00d6l\u00fcm Zaman\u0131', score: 6.3 },
+                  { name: 'Sadece Arkada\u015f\u0131z', score: 5.8 },
+                  { name: 'Sizi Dinliyorum', score: 5.8 },
+                  { name: '\u015eeref Bey', score: 5.6 },
+                  { name: 'Ola\u011fan \u015e\u00fcpheliler', score: 5.4 },
+                  { name: 'Bir Yeralt\u0131 Sit-Comu', score: 5.0 },
+                  { name: 'Ad\u0131m Ba\u015f\u0131 Kafe', score: 5.0 },
+                  { name: 'Vah\u015fi \u015eeyler', score: 5.0 },
+                  { name: '\u00d6\u011frenci Evi', score: 3.5 },
+                  { name: 'Yeti\u015f Zeynep', score: 2.2 },
+                  { name: 'Sihirli Annem', score: 1.3 },
+                  { name: '\u0130\u015fte Bu Benim Masal\u0131m', score: 1.2 }
+                ],
+                source: 'https://www.imdb.com/list/ls563282785/'
+              }
+            }}
+            tooltipSide="left"
           />
           <SwotCard
             title="OPPORTUNITIES"
@@ -334,6 +407,39 @@ export default function Home() {
               `T\u00fcrkiyede abonelikli dijital i\u00e7erik platformunun pazar pay\u0131ndaki b\u00fcy\u00fckl\u00fc\u011f\u00fc`,
               `Yapay zeka ile otonom s\u00fcre\u00e7lerinin basitlendirilmesi`
             ]}
+            tooltips={{
+              0: {
+                image: 'https://s3.mordorintelligence.com/production/over-the-top-market/market-snapshot.webp?embed=true',
+                title: 'Global OTT Pazar Analizi (2026-2031)',
+                source: 'https://www.mordorintelligence.com/industry-reports/over-the-top-market'
+              },
+              1: {
+                title: 'K\u00fcresel Ba\u015far\u0131: T\u00fcrk Dizileri',
+                text: [
+                  "Avrupa'dan Orta Doğu'ya,, Latin Amerika'dan Asya'ya geniş bir izleyici kitlesi kazanan türk dizileri, televizyon ve dijital plattformlar aracılığıyla 150'yi aşkın ülkede 800 milyondan fazla izleyiciyle buluştu.",
+                  "Türkiye İstatistik Kurumu verilerine göre; 2024 yılında dizi ve film sektöründen elde edilen ihracat rakamı 602 milyon dolara ulaştı."
+                ],
+                highlights: ['602 milyon', '150\'yi a\u015fk\u0131n', '800 milyondan'],
+                source: 'https://www.ntv.com.tr/n-life/dizi-haber/turk-dizileri-sinirlari-asti-600-milyon-dolarlik-ihracat,uj7MW8_ykk2P2hRR-rqkYQ'
+              },
+              2: {
+                image: '/bulut.png',
+                title: 'Bulut Bili\u015fim Altyap\u0131s\u0131',
+                objectFit: 'contain',
+                maxHeight: '320px',
+                padding: '24px',
+                source: 'https://info.flexera.com/CM-REPORT-State-of-the-Cloud?lead_source=Organic%20Search#hybrid-cloud'
+              },
+              3: {
+                image: '/turkiyepazari.png',
+                title: 'T\u00fcrkiye Abonelikli Platform Pazar Pay\u0131',
+                objectFit: 'contain',
+                maxHeight: '320px',
+                padding: '24px',
+                source: 'https://www.kenresearch.com/turkey-ott-video-streaming-platforms-market'
+              }
+            }}
+            tooltipSide="right"
           />
           <SwotCard
             title="THREATS"
@@ -349,6 +455,47 @@ export default function Home() {
               `Ekonomik Dalgalanmalar`,
               `\u00c7ekirdek \u0130\u00e7erik Kayb\u0131`
             ]}
+            tooltips={{
+              0: {
+                image: '/gucluglobalrakipler.jpg',
+                title: 'T\u00fcrkiye Pazar\u0131nda Ekosistem ve Rekabet',
+                objectFit: 'contain',
+                maxHeight: '340px',
+                padding: '20px',
+                source: 'https://www.cozumpark.com/justwatch-verileri-aciklandi-turkiyenin-en-cok-tercih-edilen-dijital-platformlari-belli-oldu/'
+              },
+              1: {
+                title: "Korsan \u0130zleyici Oran\u0131 (1'e 2 Oran\u0131)",
+                text: [
+                  "T\u00fcrkiye'de \u015fifreli yay\u0131nc\u0131l\u0131kta her 1 yasal \u00fcyeye kar\u015f\u0131l\u0131k 1, hatta 2 ka\u00e7ak \u00fcye bulunmaktad\u0131r; bu da ka\u00e7ak izleyici say\u0131s\u0131n\u0131n yasal izleyici kar\u015f\u0131s\u0131nda %200 oran\u0131nda oldu\u011funu g\u00f6stermektedir.",
+                  "Farkl\u0131 bir sekt\u00f6rel ara\u015ft\u0131rmaya g\u00f6re ise T\u00fcrk futbolunu takip eden her \u00fc\u00e7 ki\u015fiden ikisi korsan yay\u0131n\u0131 tercih etmektedir."
+                ],
+                highlights: ['1, hatta 2 ka\u00e7ak \u00fcye', '%200 oran\u0131nda', 'her \u00fc\u00e7 ki\u015fiden ikisi']
+              },
+              3: {
+                title: 'EUR/TRY Y\u0131ll\u0131k Kur Ortalamas\u0131 (De\u011fer Kayb\u0131)',
+                trend: [
+                  { label: '2019', value: 6.36 },
+                  { label: '2020', value: 8.04 },
+                  { label: '2021', value: 10.48 },
+                  { label: '2022', value: 17.38 },
+                  { label: '2023', value: 25.78 },
+                  { label: '2024', value: 35.59 },
+                  { label: '2025 Sonu', value: 50.48 },
+                  { label: 'G\u00fcncel', value: 51.13 }
+                ],
+                valueSuffix: '\u20BA',
+                source: 'Tarihsel Kur Ortalamalar\u0131 Ara\u015ft\u0131rmas\u0131'
+              },
+              4: {
+                image: '/konu\u015fanlar.png',
+                title: '\u00c7ekirdek \u0130\u00e7erik Kayb\u0131 Riski',
+                objectFit: 'contain',
+                maxHeight: '340px',
+                padding: '24px'
+              }
+            }}
+            tooltipSide="left"
           />
         </div>
       </section>
@@ -1366,8 +1513,136 @@ function StrategicCard({ type, title, points, summary }: { type: 'mission' | 'vi
 }
 
 /* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
 /* COMPONENT: SWOT CARD */
 /* ------------------------------------------------------------------ */
+type CountryTooltipData = {
+  countries: string[];
+  source: string;
+};
+type StatsTooltipData = {
+  stats: { target: number; suffix: string; label: string }[];
+  source: string;
+};
+type ImageTooltipData = {
+  image: string;
+  title?: string;
+  source?: string;
+  objectFit?: 'cover' | 'contain';
+  maxHeight?: string;
+  padding?: string;
+};
+type PricingTooltipData = {
+  pricing: { platform: string; plan: string; price: number; isExxen?: boolean }[];
+  title?: string;
+  source?: string;
+};
+type RatingTooltipData = {
+  ratings: { name: string; score: number }[];
+  title?: string;
+  source?: string;
+};
+type TextTooltipData = {
+  text: string[];
+  title?: string;
+  source?: string;
+  highlights?: string[];
+};
+type TrendTooltipData = {
+  trend: { label: string; value: number }[];
+  title?: string;
+  source?: string;
+  valueSuffix?: string;
+};
+type SwotTooltipData = CountryTooltipData | StatsTooltipData | ImageTooltipData | PricingTooltipData | RatingTooltipData | TextTooltipData | TrendTooltipData;
+
+function isStatsTooltip(d: SwotTooltipData): d is StatsTooltipData {
+  return 'stats' in d;
+}
+function isImageTooltip(d: SwotTooltipData): d is ImageTooltipData {
+  return 'image' in d;
+}
+function isPricingTooltip(d: SwotTooltipData): d is PricingTooltipData {
+  return 'pricing' in d;
+}
+function isRatingTooltip(d: SwotTooltipData): d is RatingTooltipData {
+  return 'ratings' in d;
+}
+function isTextTooltip(d: SwotTooltipData): d is TextTooltipData {
+  return 'text' in d;
+}
+function isTrendTooltip(d: SwotTooltipData): d is TrendTooltipData {
+  return 'trend' in d;
+}
+
+function Highlighter({ text, highlights }: { text: string; highlights?: string[] }) {
+  if (!highlights || highlights.length === 0) return <>{text}</>;
+  const escaped = highlights.map(h => h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const regex = new RegExp(`(${escaped.join('|')})`, 'gi');
+  const parts = text.split(regex);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const isHighlight = highlights.some(h => h.toLowerCase() === part.toLowerCase());
+        return isHighlight ? (
+          <span key={i} style={{ color: '#FFCC04', fontWeight: 600 }}>{part}</span>
+        ) : (
+          part
+        );
+      })}
+    </>
+  );
+}
+
+/* Animasyonlu sayaç sub-bileşeni */
+function AnimatedCounter({ target, suffix, duration = 1200 }: { target: number; suffix: string; duration?: number }) {
+  const [value, setValue] = React.useState(0);
+  React.useEffect(() => {
+    let start = 0;
+    const step = Math.ceil(target / (duration / 16));
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        setValue(target);
+        clearInterval(timer);
+      } else {
+        setValue(start);
+      }
+    }, 16);
+    return () => clearInterval(timer);
+  }, [target, duration]);
+  return <>{value.toLocaleString('tr-TR')}{suffix}</>;
+}
+
+/* Ortak kaynak link bileşeni */
+function TooltipSource({ source }: { source?: string }) {
+  if (!source) return null;
+  const isLink = source.startsWith('http');
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '16px 32px 24px', borderTop: '1px solid rgba(255,204,4,0.1)', marginTop: 'auto' }}>
+      <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ color: isLink ? '#FFCC04' : 'rgba(255,255,255,0.22)' }}>
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={isLink ? "M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" : "M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"} />
+      </svg>
+      {isLink ? (
+        <a 
+          href={source} 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          style={{ color: '#FFCC04', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.05em', textDecoration: 'underline', textUnderlineOffset: '3px', pointerEvents: 'auto' }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = '#fff')}
+          onMouseLeave={(e) => (e.currentTarget.style.color = '#FFCC04')}
+        >
+          {source.length > 40 ? 'Kayna\u011fa Git / Oku' : source}
+        </a>
+      ) : (
+        <span style={{ color: 'rgba(255,255,255,0.25)', fontSize: '0.78rem', fontWeight: 300, letterSpacing: '0.05em' }}>
+          {source}
+        </span>
+      )}
+    </div>
+  );
+}
+
 function SwotCard({
   title,
   items,
@@ -1375,7 +1650,9 @@ function SwotCard({
   isHovered,
   isOtherHovered,
   onMouseEnter,
-  onMouseLeave
+  onMouseLeave,
+  tooltips,
+  tooltipSide = 'auto'
 }: {
   title: string;
   items: string[];
@@ -1384,12 +1661,42 @@ function SwotCard({
   isOtherHovered: boolean;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
+  tooltips?: Record<number, SwotTooltipData>;
+  tooltipSide?: 'left' | 'right' | 'auto';
 }) {
+  const [activeTooltip, setActiveTooltip] = React.useState<number | null>(null);
+  const cardRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const handleClickOutside = () => {
+      setActiveTooltip(null);
+    };
+
+    if (activeTooltip !== null) {
+      document.addEventListener('click', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, [activeTooltip]);
+
+  const handleItemClick = (index: number, hasTooltip: boolean, event: React.MouseEvent) => {
+    event.stopPropagation();
+    if (!hasTooltip) {
+      setActiveTooltip(null);
+      return;
+    }
+    setActiveTooltip(activeTooltip === index ? null : index);
+  };
+
+  const activeData = activeTooltip !== null ? tooltips?.[activeTooltip] : undefined;
+
   return (
     <div
+      ref={cardRef}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      className={`flex flex-col w-full bg-[#231F20] border-[0.5px] rounded-[32px] backdrop-blur-md p-10 lg:p-14 shadow-none transition-all duration-300 ease-in-out relative overflow-hidden z-10 ${isHovered ? hoverColorClass + ' scale-[1.02] opacity-100 blur-none z-20' :
+      className={`flex flex-col w-full bg-[#231F20] border-[0.5px] rounded-[32px] backdrop-blur-md p-10 lg:p-14 shadow-none transition-all duration-300 ease-in-out relative z-10 ${(isHovered || activeTooltip !== null) ? hoverColorClass + ' scale-[1.02] opacity-100 blur-none z-30' :
         isOtherHovered ? 'border-exxen-gold/20 scale-[0.98] opacity-60 blur-sm' :
           'border-exxen-gold/40 scale-100 opacity-100 blur-none'
         }`}
@@ -1398,20 +1705,417 @@ function SwotCard({
         {title}
       </h3>
       <ul className="flex flex-col gap-6 flex-1 w-full list-none p-0 m-0 z-10">
-        {items.map((item, index) => (
-          <li key={index} className="flex items-start gap-5">
-            <span className="text-[#FFCC04] mt-[6px] shrink-0 transition-colors duration-300">
-              <svg className="w-5 h-5 shadow-none" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
-            </span>
-            <span className="text-exxen-white text-lg lg:text-xl leading-relaxed font-semibold shadow-none transition-all duration-300">
-              {item}
-            </span>
-          </li>
-        ))}
+        {items.map((item, index) => {
+          const tooltip = tooltips?.[index];
+          return (
+            <li
+              key={index}
+              className="flex items-start gap-5 cursor-pointer"
+              onClick={(e) => handleItemClick(index, !!tooltip, e)}
+            >
+              <span className="text-[#FFCC04] mt-[6px] shrink-0 transition-colors duration-300">
+                <svg className="w-5 h-5 shadow-none" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
+              </span>
+              <span
+                className={`text-exxen-white text-lg lg:text-xl leading-relaxed font-semibold shadow-none transition-all duration-300 ${tooltip ? 'cursor-pointer underline decoration-dotted decoration-[#FFCC04]/50 underline-offset-4' : ''}`}
+              >
+                {item}
+                {tooltip && (
+                  <span className="ml-2 inline-flex items-center align-middle">
+                    <svg className="w-4 h-4 text-[#FFCC04]/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="10" strokeWidth="1.5" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 16v-4M12 8h.01" />
+                    </svg>
+                  </span>
+                )}
+              </span>
+            </li>
+          );
+        })}
       </ul>
+
+      {/* ABSOLUTE TOOLTIP — Kartın bulunduğu yere (relative) tam hizalı açılır */}
+      {activeData && (
+        <div
+          className="animate-fade-in hidden lg:block"
+          style={{
+            position: 'absolute',
+            ...(tooltipSide === 'left' ? { right: 'calc(100% + 48px)' } : { left: 'calc(100% + 48px)' }),
+            top: '0px',
+            width: '100%',
+            zIndex: 9999,
+            pointerEvents: 'none',
+          }}
+        >
+          <div
+            style={{
+              pointerEvents: 'auto',
+              background: '#1A1718',
+              border: '1px solid rgba(255,204,4,0.35)',
+              borderRadius: '16px',
+              overflow: 'hidden',
+              boxShadow: '0 24px 80px rgba(0,0,0,0.92), 0 0 0 0.5px rgba(255,204,4,0.12)',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {isStatsTooltip(activeData) ? (
+              /* ── STATS TOOLTIP ── */
+              <>
+                {/* Header */}
+                <div style={{ textAlign: 'center', padding: '28px 32px 18px', borderBottom: '1px solid rgba(255,204,4,0.2)' }}>
+                  <span style={{ color: '#FFCC04', fontSize: '1rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.28em', display: 'block' }}>
+                    Acunmedya Ekosistemin G&uuml;c&uuml;
+                  </span>
+                </div>
+
+                {/* Stats Grid — 2x2 */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px', padding: '24px 32px 20px' }}>
+                  {activeData.stats.map((stat, si) => (
+                    <div
+                      key={si}
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '20px 16px',
+                        borderRadius: '12px',
+                        background: 'rgba(255,204,4,0.04)',
+                        margin: '4px',
+                      }}
+                    >
+                      <span style={{
+                        color: '#FFCC04',
+                        fontSize: '2.8rem',
+                        fontWeight: 900,
+                        lineHeight: 1,
+                        letterSpacing: '-0.02em',
+                      }}>
+                        <AnimatedCounter target={stat.target} suffix={stat.suffix} />
+                      </span>
+                      <div style={{ width: '32px', height: '2px', background: 'rgba(255,204,4,0.4)', borderRadius: '2px', margin: '10px 0 8px' }} />
+                      <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.12em', textAlign: 'center' }}>
+                        {stat.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Source */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '0 32px 20px', borderTop: '1px solid rgba(255,204,4,0.1)', paddingTop: '14px' }}>
+                  <svg width="13" height="13" fill="none" stroke="rgba(255,255,255,0.22)" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                  <a
+                    href={activeData.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: 'rgba(255,255,255,0.25)', fontSize: '0.78rem', fontWeight: 300, letterSpacing: '0.05em', textDecoration: 'none' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = 'rgba(255,204,4,0.6)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.25)')}
+                  >
+                    {activeData.source}
+                  </a>
+                </div>
+              </>
+            ) : isImageTooltip(activeData) ? (
+              /* ── IMAGE TOOLTIP ── */
+              <>
+                {/* Header */}
+                {activeData.title && (
+                  <div style={{ textAlign: 'center', padding: '20px 28px 14px', borderBottom: '1px solid rgba(255,204,4,0.2)' }}>
+                    <span style={{ color: '#FFCC04', fontSize: '0.9rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.22em', display: 'block' }}>
+                      {activeData.title}
+                    </span>
+                  </div>
+                )}
+
+                {/* Image */}
+                <div style={{ padding: activeData.padding || '0', lineHeight: 0, display: 'flex', justifyContent: 'center' }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={activeData.image}
+                    alt={activeData.title ?? 'Tooltip görseli'}
+                    style={{
+                      width: activeData.padding ? 'auto' : '100%',
+                      maxWidth: '100%',
+                      height: 'auto',
+                      maxHeight: activeData.maxHeight || 'none',
+                      display: 'block',
+                      objectFit: activeData.objectFit || 'cover',
+                      borderRadius: (activeData.source || activeData.padding) ? '0' : '0 0 16px 16px',
+                    }}
+                  />
+                </div>
+
+                {/* Source */}
+                <TooltipSource source={activeData.source} />
+              </>
+            ) : isPricingTooltip(activeData) ? (
+              /* ── PRICING CHART TOOLTIP ── */
+              <>
+                {/* Header */}
+                <div style={{ textAlign: 'center', padding: '24px 32px 18px', borderBottom: '1px solid rgba(255,204,4,0.2)' }}>
+                  <span style={{ color: '#FFCC04', fontSize: '1rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.28em', display: 'block' }}>
+                    {activeData.title || 'Fiyat Kar\u015f\u0131la\u015ft\u0131rmas\u0131'}
+                  </span>
+                </div>
+
+                {/* Chart Area */}
+                <div style={{ padding: '24px 32px 12px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  {activeData.pricing.map((item, i) => {
+                    const maxPrice = Math.max(...activeData.pricing.map(p => p.price));
+                    const widthPercent = (item.price / maxPrice) * 100;
+                    return (
+                      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                        {/* Label (Platform + Plan) */}
+                        <div style={{ width: '130px', flexShrink: 0, textAlign: 'right', lineHeight: 1.1 }}>
+                          <span style={{ display: 'block', color: item.isExxen ? '#FFCC04' : 'rgba(255,255,255,0.9)', fontSize: '0.85rem', fontWeight: item.isExxen ? 800 : 600 }}>
+                            {item.platform}
+                          </span>
+                          <span style={{ display: 'block', color: 'rgba(255,255,255,0.4)', fontSize: '0.7rem', marginTop: '2px' }}>
+                            {item.plan}
+                          </span>
+                        </div>
+
+                        {/* Bar */}
+                        <div style={{ flex: 1, height: '24px', background: 'rgba(255,255,255,0.05)', borderRadius: '4px', position: 'relative', overflow: 'hidden' }}>
+                          <div
+                            style={{
+                              position: 'absolute',
+                              left: 0,
+                              top: 0,
+                              height: '100%',
+                              width: `${widthPercent}%`,
+                              background: item.isExxen ? 'linear-gradient(90deg, #FF9900 0%, #FFCC04 100%)' : 'rgba(255,255,255,0.2)',
+                              borderRadius: '4px',
+                              transition: 'width 1s cubic-bezier(0.22, 1, 0.36, 1)'
+                            }}
+                          />
+                        </div>
+
+                        {/* Price Value */}
+                        <div style={{ width: '60px', flexShrink: 0, color: item.isExxen ? '#FFCC04' : 'rgba(255,255,255,0.8)', fontSize: '0.9rem', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
+                          {item.price.toFixed(2)} TL
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Source */}
+                <TooltipSource source={activeData.source} />
+              </>
+            ) : isRatingTooltip(activeData) ? (
+              /* ── RATINGS CHART TOOLTIP ── */
+              <>
+                {/* Header */}
+                <div style={{ textAlign: 'center', padding: '20px 32px 12px', borderBottom: '1px solid rgba(255,204,4,0.2)' }}>
+                  <span style={{ color: '#FFCC04', fontSize: '1rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.28em', display: 'block' }}>
+                    {activeData.title || 'IMDB Puanlar\u0131'}
+                  </span>
+                </div>
+
+                {/* Chart Area */}
+                <div style={{ padding: '16px 32px', display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '420px', overflowY: 'auto' }}>
+                  {activeData.ratings.map((item, i) => {
+                    const widthPercent = (item.score / 10) * 100;
+
+                    // Kalite g\u00f6stergesi renk kodu
+                    let barColor = 'rgba(255,255,255,0.2)'; // Varsay\u0131lan orta (5-7 aras\u0131)
+                    let textColor = 'rgba(255,255,255,0.7)';
+
+                    if (item.score >= 7.0) {
+                      barColor = 'linear-gradient(90deg, #FF9900 0%, #FFCC04 100%)';
+                      textColor = '#FFCC04';
+                    } else if (item.score < 5.0) {
+                      barColor = 'linear-gradient(90deg, #991b1b 0%, #dc2626 100%)';
+                      textColor = '#ef4444';
+                    }
+
+                    return (
+                      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                        {/* Label (Show Name) */}
+                        <div style={{ width: '150px', flexShrink: 0, textAlign: 'right', lineHeight: 1.1 }}>
+                          <span style={{ display: 'block', color: 'rgba(255,255,255,0.9)', fontSize: '0.8rem', fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {item.name}
+                          </span>
+                        </div>
+
+                        {/* Bar */}
+                        <div style={{ flex: 1, height: '14px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px', position: 'relative', overflow: 'hidden' }}>
+                          <div
+                            style={{
+                              position: 'absolute',
+                              left: 0,
+                              top: 0,
+                              height: '100%',
+                              width: `${widthPercent}%`,
+                              background: barColor,
+                              borderRadius: '3px',
+                              transition: 'width 1s cubic-bezier(0.22, 1, 0.36, 1)'
+                            }}
+                          />
+                        </div>
+
+                        {/* Score Value */}
+                        <div style={{ width: '35px', flexShrink: 0, color: textColor, fontSize: '0.85rem', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
+                          {item.score.toFixed(1)}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Source */}
+                <TooltipSource source={activeData.source} />
+              </>
+            ) : isTextTooltip(activeData) ? (
+              /* ── TEXT TOOLTIP ── */
+              <>
+                {/* Header */}
+                {activeData.title && (
+                  <div style={{ textAlign: 'center', padding: '24px 32px 18px', borderBottom: '1px solid rgba(255,204,4,0.2)' }}>
+                    <span style={{ color: '#FFCC04', fontSize: '1.05rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.22em', display: 'block' }}>
+                      {activeData.title}
+                    </span>
+                  </div>
+                )}
+
+                {/* Text Area */}
+                <div style={{ padding: '28px 36px 20px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                  {activeData.text.map((paragraph, i) => (
+                    <p key={i} style={{ color: 'rgba(255,255,255,0.9)', fontSize: '1rem', lineHeight: 1.7, margin: 0, fontWeight: 300, textAlign: 'justify' }}>
+                      <Highlighter text={paragraph} highlights={activeData.highlights} />
+                    </p>
+                  ))}
+                </div>
+
+                {/* Source */}
+                <TooltipSource source={activeData.source} />
+              </>
+            ) : isTrendTooltip(activeData) ? (
+              /* ── TREND CHART TOOLTIP ── */
+              <>
+                {/* Header */}
+                <div style={{ textAlign: 'center', padding: '24px 32px 18px', borderBottom: '1px solid rgba(255,204,4,0.2)' }}>
+                  <span style={{ color: '#FFCC04', fontSize: '1.05rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.22em', display: 'block' }}>
+                    {activeData.title || 'Trend Analizi'}
+                  </span>
+                </div>
+
+                <div style={{ padding: '32px 32px 16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <svg viewBox="0 0 500 220" style={{ width: '100%', height: 'auto', overflow: 'visible' }}>
+                    {(() => {
+                      const data = activeData.trend;
+                      const w = 500, h = 180;
+                      const xPad = 30, yPad = 15;
+                      const maxVal = Math.max(...data.map(d => d.value)) * 1.15;
+                      const getY = (val: number) => h - yPad - (val / maxVal) * (h - yPad * 2);
+                      const getX = (i: number) => xPad + (i / (data.length - 1)) * (w - xPad * 2);
+
+                      const points = data.map((d, i) => `${getX(i)},${getY(d.value)}`).join(' L ');
+                      const pathData = `M ${points}`;
+                      const areaPath = `M ${getX(0)},${h - yPad} L ${points} L ${getX(data.length - 1)},${h - yPad} Z`;
+
+                      return (
+                        <>
+                          <defs>
+                            <linearGradient id="trendGradient" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stopColor="rgba(255, 204, 4, 0.4)" />
+                              <stop offset="100%" stopColor="rgba(255, 204, 4, 0.0)" />
+                            </linearGradient>
+                          </defs>
+
+                          {/* Grid Lines */}
+                          {[0, 0.25, 0.5, 0.75, 1].map(pct => {
+                            const y = h - yPad - (pct * (h - yPad * 2));
+                            const val = (maxVal * pct).toFixed(1);
+                            return (
+                              <g key={pct}>
+                                <line x1={xPad} y1={y} x2={w - xPad} y2={y} stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+                                <text x={xPad - 8} y={y + 3} fill="rgba(255,255,255,0.3)" fontSize="10" textAnchor="end" fontWeight="500">{val}{activeData.valueSuffix}</text>
+                              </g>
+                            )
+                          })}
+
+                          {/* Area Fill */}
+                          <path d={areaPath} fill="url(#trendGradient)" />
+
+                          {/* Line */}
+                          <path d={pathData} fill="none" stroke="#FFCC04" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+
+                          {/* Points & Labels */}
+                          {data.map((d, i) => (
+                            <g key={i}>
+                              <circle cx={getX(i)} cy={getY(d.value)} r="5" fill="#121212" stroke="#FFCC04" strokeWidth="2.5" />
+                              <text x={getX(i)} y={h + 16} fill="rgba(255,255,255,0.7)" fontSize="12" textAnchor="middle" fontWeight="600">{d.label}</text>
+
+                              <text x={getX(i)} y={getY(d.value) - 14} fill="#FFCC04" fontSize="13" textAnchor="middle" fontWeight="800">{d.value}{activeData.valueSuffix}</text>
+                            </g>
+                          ))}
+                        </>
+                      );
+                    })()}
+                  </svg>
+                </div>
+
+                {/* Source */}
+                <TooltipSource source={activeData.source} />
+              </>
+            ) : (
+              /* ── COUNTRIES TOOLTIP ── */
+              <>
+                {/* Header */}
+                <div style={{ textAlign: 'center', padding: '28px 32px 18px', borderBottom: '1px solid rgba(255,204,4,0.2)' }}>
+                  <span style={{ color: '#FFCC04', fontSize: '1rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.28em', display: 'block' }}>
+                    Faaliyet G&ouml;sterilen &Uuml;lkeler
+                  </span>
+                </div>
+
+                {/* Country Grid — 3 columns */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px 24px', padding: '24px 32px' }}>
+                  {(activeData as CountryTooltipData).countries.map((country, ci) => (
+                    <div key={ci} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: 'rgba(255,204,4,0.7)', flexShrink: 0 }} />
+                      <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.1rem', fontWeight: 500, lineHeight: 1.3 }}>{country}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Summary */}
+                <div style={{ borderTop: '1px solid rgba(255,204,4,0.15)', padding: '18px 32px', textAlign: 'center' }}>
+                  <p style={{ color: '#FFCC04', fontSize: '1.1rem', fontWeight: 600, margin: 0, letterSpacing: '0.02em' }}>
+                    Acunmedya <strong style={{ fontWeight: 900, fontSize: '1.15rem' }}>15 &Uuml;lkede</strong> faaliyet g&ouml;stermektedir.
+                  </p>
+                </div>
+
+                {/* Source */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '0 32px 24px' }}>
+                  <svg width="14" height="14" fill="none" stroke="rgba(255,255,255,0.25)" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                  <a
+                    href={(activeData as CountryTooltipData).source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: 'rgba(255,255,255,0.28)', fontSize: '0.8rem', fontWeight: 300, letterSpacing: '0.06em', textDecoration: 'none' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = 'rgba(255,204,4,0.6)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.28)')}
+                  >
+                    {(activeData as CountryTooltipData).source}
+                  </a>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
+
+
 
 /* ------------------------------------------------------------------ */
 /* COMPONENT: TOWS CARD (STATIC TABULAR STYLE) */
