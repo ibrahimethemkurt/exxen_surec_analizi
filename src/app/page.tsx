@@ -966,6 +966,27 @@ export default function Home() {
       </section>
 
       {/* ------------------------------------------------------------------ */}
+      {/* SCREEN 8.5: BALIK KILÇIĞI (ISHIKAWA) DİYAGRAMI */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-16 pb-12 px-4 md:px-8">
+
+        <div className="flex flex-col items-center mb-8 relative z-20">
+          <h2 className="text-[#FFCC04] text-4xl md:text-5xl font-black tracking-widest shadow-none">
+            Balık Kılçığı Diyagramı
+          </h2>
+          <p className="text-exxen-white/60 text-[0.85rem] md:text-[0.95rem] mt-3 font-bold tracking-[0.1em] uppercase">
+            Ishikawa · Kök Neden Kategori Analizi
+          </p>
+          <div className="w-10 h-1 bg-[#FFCC04] mt-5 rounded-full"></div>
+        </div>
+
+        <div className="w-full max-w-[1300px] mx-auto z-20">
+          <FishboneDiagram />
+        </div>
+
+      </section>
+
+      {/* ------------------------------------------------------------------ */}
       {/* SCREEN 9: 5 NEDEN ANALİZİ */}
       {/* ------------------------------------------------------------------ */}
       <section className="min-h-screen w-full snap-start flex flex-col items-center justify-start relative border-t-[0.5px] border-exxen-gold/20 pt-10 pb-10 px-4 md:px-8">
@@ -990,7 +1011,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="w-full max-w-[1200px] mx-auto z-20">
+        <div className="w-full max-w-[1320px] mx-auto mt-14 z-20">
           <FiveWhysDiagram />
         </div>
 
@@ -1035,6 +1056,115 @@ function TeamMemberCard({ name }: { name: string }) {
           {name}
         </h4>
       </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* COMPONENT: BALIK KILÇIĞI (FISHBONE) DIAGRAM                       */
+/* ------------------------------------------------------------------ */
+function FishboneDiagram() {
+  const bonesData = [
+    {
+      cat: "Strateji ve Dijital Etik", cx: 400, cy: 80, ex: 620, ey: 400, cw: 310, items: [
+        { l: "Karanlık Tasarım", x: 455, y: 160 }, { l: "Şeffaflık Eksikliği", x: 510, y: 240 }, { l: "Maliyet Odaklılık", x: 565, y: 320 }
+      ]
+    },
+    {
+      cat: "Sistem ve Teknoloji", cx: 820, cy: 80, ex: 1040, ey: 400, cw: 300, items: [
+        { l: "API Entegrasyon Kopukluğu", x: 875, y: 160 }, { l: "Hatalı Exception Yönetimi", x: 930, y: 240 }, { l: "Yazılımsal Kısıtlamalar", x: 985, y: 320 }
+      ]
+    },
+    {
+      cat: "Kullanıcı Deneyimi ve Arayüz", cx: 400, cy: 720, ex: 620, ey: 400, cw: 360, items: [
+        { l: "Karanlık Tasarım Algısı", x: 455, y: 640 }, { l: "Yönlendirme Eksikliği", x: 510, y: 560 }, { l: "Bilişsel Yük", x: 565, y: 480 }
+      ]
+    },
+    {
+      cat: "İletişim ve Rehberlik", cx: 820, cy: 720, ex: 1040, ey: 400, cw: 300, items: [
+        { l: "Mikro-Yönlendirme Eksikliği", x: 875, y: 640 }, { l: "Yalnız Bırakılma", x: 930, y: 560 }, { l: "Bilgi Asimetrisi", x: 985, y: 480 }
+      ]
+    }
+  ];
+
+  return (
+    <div className="w-full relative">
+      <svg viewBox="0 0 1440 800" className="w-full h-auto drop-shadow-[0_10px_20px_rgba(255,204,4,0.03)]">
+        <defs>
+          <filter id="fbGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4" result="b" />
+            <feComposite in="SourceGraphic" in2="b" operator="over" />
+          </filter>
+          <radialGradient id="fbGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FFD740" />
+            <stop offset="100%" stopColor="#FFCC04" />
+          </radialGradient>
+        </defs>
+
+        {/* Tail - Larger swept chevron bending inward */}
+        <polygon points="20,200 240,400 20,600 80,400" fill="url(#fbGrad)" filter="url(#fbGlow)" opacity="0.8" />
+
+        {/* Spine - Split into 3 segments for exact gaps */}
+        <rect x="180" y="388" width="200" height="24" rx="12" fill="url(#fbGrad)" filter="url(#fbGlow)" opacity="0.85" />
+        <rect x="420" y="388" width="370" height="24" rx="12" fill="url(#fbGrad)" filter="url(#fbGlow)" opacity="0.85" />
+        <rect x="830" y="388" width="210" height="24" rx="12" fill="url(#fbGrad)" filter="url(#fbGlow)" opacity="0.85" />
+
+        {/* Head - Chevron shape, pushed right, leaving gap before spine */}
+        <polygon points="1060,200 1430,400 1060,600 1130,400" fill="url(#fbGrad)" filter="url(#fbGlow)" />
+        <text x="1228" y="406" textAnchor="middle" fill="#231F20" fontSize="30" fontWeight="900" fontFamily="Inter, sans-serif" letterSpacing="-0.02em">
+          <tspan x="1228" dy="-38">Abonelik</tspan>
+          <tspan x="1228" dy="38">İptal</tspan>
+          <tspan x="1228" dy="38">Edilememesi</tspan>
+        </text>
+
+        {/* Categories & Bones */}
+        {bonesData.map((b, i) => (
+          <g key={i}>
+            <line x1={b.cx} y1={b.cy} x2={b.ex} y2={b.ey} stroke="#FFCC04" strokeWidth="6" strokeLinecap="round" opacity="0.6" />
+            <g transform={`translate(${b.cx}, ${b.cy})`}>
+              <rect x={-(b.cw / 2)} y="-32" width={b.cw} height="64" rx="16" fill="url(#fbGrad)" filter="url(#fbGlow)" />
+              <text x="0" y="7" textAnchor="middle" fill="#231F20" fontSize="21" fontWeight="900" fontFamily="Inter, sans-serif">{b.cat}</text>
+              <g transform={`translate(0, ${i < 2 ? -32 : 32})`}>
+                <circle cx="0" cy="0" r="22" fill="url(#fbGrad)" filter="url(#fbGlow)" />
+                {i === 0 && (
+                  <svg width="24" height="24" x="-12" y="-12" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="#231F20" strokeWidth="2.5" />
+                    <circle cx="12" cy="12" r="3" fill="#231F20" />
+                  </svg>
+                )}
+                {i === 1 && (
+                  <svg width="24" height="24" x="-12" y="-12" viewBox="0 0 24 24">
+                    <rect x="4" y="4" width="16" height="6" rx="1.5" fill="none" stroke="#231F20" strokeWidth="2.5" />
+                    <rect x="4" y="14" width="16" height="6" rx="1.5" fill="none" stroke="#231F20" strokeWidth="2.5" />
+                    <path d="M8 7H8.01M8 17H8.01" stroke="#231F20" strokeWidth="3" strokeLinecap="round" />
+                  </svg>
+                )}
+                {i === 2 && (
+                  <svg width="24" height="24" x="-12" y="-12" viewBox="0 0 24 24">
+                    <rect x="6" y="3" width="12" height="18" rx="6" fill="none" stroke="#231F20" strokeWidth="2.5" />
+                    <line x1="12" y1="7" x2="12" y2="10.5" stroke="#231F20" strokeWidth="2.5" strokeLinecap="round" />
+                  </svg>
+                )}
+                {i === 3 && (
+                  <svg width="24" height="24" x="-12" y="-12" viewBox="0 0 24 24">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="none" stroke="#231F20" strokeWidth="2.5" strokeLinejoin="round" />
+                    <circle cx="9" cy="10" r="1.5" fill="#231F20" />
+                    <circle cx="15" cy="10" r="1.5" fill="#231F20" />
+                  </svg>
+                )}
+              </g>
+            </g>
+            {b.items.map((it, j) => (
+              <g key={j}>
+                <line x1={it.x} y1={it.y} x2={it.x - 10} y2={it.y} stroke="#FFCC04" strokeWidth="3" opacity="0.5" />
+                <circle cx={it.x} cy={it.y} r="8" fill="#FFCC04" opacity="0.9" />
+                <circle cx={it.x} cy={it.y} r="3" fill="#231F20" />
+                <text x={it.x - 22} y={it.y + 7} textAnchor="end" fill="rgba(255,255,255,0.95)" fontSize="20" fontWeight="600" fontFamily="Inter, sans-serif">{it.l}</text>
+              </g>
+            ))}
+          </g>
+        ))}
+      </svg>
     </div>
   );
 }
@@ -1135,11 +1265,8 @@ function FiveWhysDiagram() {
     }
     return (
       <g transform={`translate(${cx},${cy}) scale(${s})`} filter="url(#iconGlow)">
-        <path d="M-13,-4 Q-15,-18 0,-18 Q15,-18 13,-4 L13,11 L-13,11 Z" fill={ICON_COLOR} />
-        <rect x="-5" y="-22" width="10" height="7" rx="3.5" fill={ICON_COLOR} />
-        <circle cx="0" cy="15" r="5.5" fill={ICON_COLOR} />
-        <circle cx="18" cy="-17" r="10" fill="#231F20" stroke={COLORS[4]} strokeWidth="2" />
-        <text x="18" y="-12" textAnchor="middle" fill={COLORS[4]} fontSize="12" fontWeight="900" fontFamily="Inter,sans-serif">₺</text>
+        <circle cx="0" cy="0" r="16" fill="transparent" stroke={ICON_COLOR} strokeWidth="3" />
+        <text x="0" y="8" textAnchor="middle" fill={ICON_COLOR} fontSize="22" fontWeight="900" fontFamily="Inter,sans-serif">₺</text>
       </g>
     );
   }
