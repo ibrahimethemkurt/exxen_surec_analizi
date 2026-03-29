@@ -538,6 +538,433 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ------------------------------------------------------------------ */}
+      {/* SCREEN 7: RICE PRIORITIZATION TABLE */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-24 pb-32 px-8">
+
+        <div className="flex flex-col items-center mb-16 relative z-20">
+          <h2 className="text-[#FFCC04] text-4xl md:text-5xl font-black tracking-widest shadow-none">
+            R.I.C.E Önceliklendirmesi
+          </h2>
+          <p className="text-exxen-white/60 text-[0.85rem] md:text-[0.95rem] mt-3 font-bold tracking-[0.1em] shadow-none">
+            Reach · Impact · Confidence · Effort skoru ile stratejik öncelik sıralaması
+          </p>
+          <div className="w-10 h-1 bg-[#FFCC04] mt-5 rounded-full"></div>
+        </div>
+
+        <div className="w-full max-w-[1400px] mx-auto z-20 overflow-x-auto">
+          {/* Formula Banner */}
+          <div className="flex items-center justify-center gap-3 mb-8 flex-wrap">
+            {[
+              { label: 'R', desc: 'Reach / Ulaşım', color: '#FFCC04', sign: '×' },
+              { label: 'I', desc: 'Impact / Etki', color: '#FFCC04', sign: '×' },
+              { label: 'C', desc: 'Confidence / Güven', color: '#FFCC04', sign: '÷' },
+              { label: 'E', desc: 'Effort / Efor', color: '#FFCC04', sign: '=' },
+              { label: 'RICE', desc: 'Öncelik Skoru', color: '#FFCC04', sign: '' },
+            ].map((f, i) => (
+              <div key={i} className="flex items-center gap-3">
+                <div className="flex flex-col items-center bg-[#231F20] border border-[#FFCC04]/30 rounded-xl px-4 py-2 min-w-[80px]">
+                  <span className="text-[#FFCC04] font-black text-xl">{f.label}</span>
+                  <span className="text-exxen-white/50 text-[0.6rem] tracking-wider uppercase text-center">{f.desc}</span>
+                </div>
+                {f.sign && (
+                  <span className="text-[#FFCC04]/60 font-black text-2xl">{f.sign}</span>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Table — wrapped in flex for outside priority column */}
+          <div className="flex gap-3 w-full">
+
+            {/* Outside priority column */}
+            <div className="flex flex-col shrink-0 w-16">
+              {/* Spacer matching header height */}
+              <div className="h-[57px]" />
+              {[
+                { p: 1, top: true, glow: 'drop-shadow(0 0 8px rgba(249,115,22,0.95))' },
+                { p: 2, top: true, glow: 'drop-shadow(0 0 5px rgba(249,115,22,0.55))' },
+                { p: 3, top: true, glow: '' },
+                { p: 4, top: false, glow: '' },
+                { p: 5, top: false, glow: '' },
+                { p: 6, top: false, glow: '' },
+              ].map(({ p, top, glow }, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-center justify-center flex-1"
+                  style={{ minHeight: '80px' }}
+                >
+                  <span
+                    className="font-black text-2xl leading-none select-none"
+                    style={{
+                      color: top ? '#F97316' : '#4A4448',
+                      filter: glow || undefined,
+                    }}
+                  >
+                    {p}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* The actual table */}
+            <div className="rounded-2xl border border-[#FFCC04]/20 overflow-hidden flex-1">
+              {/* Table Header — no priority col */}
+              <div className="grid grid-cols-[2fr_1fr_1fr_1fr_1fr_1.2fr] bg-[#FFCC04]/10 border-b border-[#FFCC04]/20">
+                {[
+                  { label: 'Strateji / Proje Adı', sub: '' },
+                  { label: 'R', sub: 'Reach / Ulaşım' },
+                  { label: 'I', sub: 'Impact / Etki' },
+                  { label: 'C', sub: 'Confidence / Güven' },
+                  { label: 'E', sub: 'Effort / Efor' },
+                  { label: 'RICE', sub: 'Öncelik Skoru' },
+                ].map((col, ci) => (
+                  <div key={ci} className="flex flex-col items-center justify-center px-4 py-4 text-center">
+                    <span className="text-[#FFCC04] font-black text-sm md:text-base tracking-widest uppercase">{col.label}</span>
+                    {col.sub && <span className="text-exxen-white/40 text-[0.6rem] tracking-wider uppercase mt-0.5">{col.sub}</span>}
+                  </div>
+                ))}
+              </div>
+
+              {/* Table Rows */}
+              {[
+                {
+                  priority: 1,
+                  name: 'İptal Sürecini RPA ile Şeffaflaştırma',
+                  tag: 'Must-Have',
+                  tagColor: '#DC2626',
+                  note: 'Etki alanı tüm pazardır, yeni müşteri kazanımının anahtarıdır',
+                  reach: '10.000',
+                  impact: 3,
+                  confidence: '%80 (0.8)',
+                  effort: 2,
+                  score: '12.000',
+                },
+                {
+                  priority: 2,
+                  name: 'Özel Fiyatlandırma ve Paketler (Öğrenci vb.)',
+                  tag: 'Should-Have',
+                  tagColor: '#FFCC04',
+                  note: "Türkiye'deki genç nüfus ve hazır pazar payı büyüklüğü",
+                  reach: '6.000',
+                  impact: 2,
+                  confidence: '%80 (0.8)',
+                  effort: 1,
+                  score: '9.600',
+                },
+                {
+                  priority: 3,
+                  name: 'Otomatik Ölçeklendirme (Bulut Bilişim) Entegrasyonu',
+                  tag: 'Must-Have',
+                  tagColor: '#DC2626',
+                  note: 'Kronik sunucu çökme sorunlarının giderilmesi',
+                  reach: '8.000',
+                  impact: 3,
+                  confidence: '%100 (1.0)',
+                  effort: 4,
+                  score: '6.000',
+                },
+                {
+                  priority: 4,
+                  name: 'Sadakat Programları (Kıdem İndirimi vs.)',
+                  tag: 'Must-Have',
+                  tagColor: '#DC2626',
+                  note: 'CHURN oranını düşürme ve sadakat sağlama',
+                  reach: '5.000',
+                  impact: 2,
+                  confidence: '%80 (0.8)',
+                  effort: 2,
+                  score: '4.000',
+                },
+                {
+                  priority: 5,
+                  name: 'Yapay Zeka İnovasyonlarının Entegrasyonu',
+                  tag: 'Should-Have',
+                  tagColor: '#FFCC04',
+                  note: 'Çevik yapı sayesinde kişiselleştirme ve CRM süreçleri',
+                  reach: '8.000',
+                  impact: 1,
+                  confidence: '%80 (0.8)',
+                  effort: 3,
+                  score: '2.133',
+                },
+                {
+                  priority: 6,
+                  name: 'İçerik Kalitesini Sektör Standartlarına Çekme',
+                  tag: 'Should-Have',
+                  tagColor: '#FFCC04',
+                  note: 'Çekirdek içerik kaybını önleme ve uluslararası pazara açılma',
+                  reach: '7.000',
+                  impact: 3,
+                  confidence: '%50 (0.5)',
+                  effort: 5,
+                  score: '2.100',
+                },
+              ].map((row, i) => (
+                <div
+                  key={i}
+                  className={`grid grid-cols-[2fr_1fr_1fr_1fr_1fr_1.2fr] border-b border-[#FFCC04]/10 transition-all duration-300 hover:bg-[#FFCC04]/5 group ${i % 2 === 0 ? 'bg-[#231F20]' : 'bg-[#2A2627]'}`}
+                >
+                  {/* Name + Tag */}
+                  <div className="flex flex-col justify-center px-5 py-5 gap-1.5">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span
+                        className="text-[0.55rem] font-black tracking-widest uppercase px-2 py-0.5 rounded-full border"
+                        style={{ color: row.tagColor, borderColor: row.tagColor + '60', backgroundColor: row.tagColor + '15' }}
+                      >
+                        {row.tag}
+                      </span>
+                    </div>
+                    <span className="text-exxen-white font-semibold text-[0.9rem] leading-snug group-hover:text-[#FFCC04] transition-colors duration-300">{row.name}</span>
+                    <span className="text-exxen-white/40 text-[0.72rem] italic leading-relaxed">{row.note}</span>
+                  </div>
+
+                  {/* Reach */}
+                  <div className="flex items-center justify-center px-3 py-5">
+                    <div className="flex flex-col items-center bg-[#FFCC04]/8 border border-[#FFCC04]/20 rounded-xl px-3 py-2">
+                      <span className="text-exxen-white font-bold text-base">{row.reach}</span>
+                    </div>
+                  </div>
+
+                  {/* Impact — dot indicators */}
+                  <div className="flex items-center justify-center px-3 py-5">
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="flex gap-1.5">
+                        {[1, 2, 3, 4, 5].map((dot) => (
+                          <div
+                            key={dot}
+                            className="w-4 h-4 rounded-full border-2 transition-all duration-200"
+                            style={{
+                              backgroundColor: dot <= row.impact ? '#FFCC04' : 'transparent',
+                              borderColor: dot <= row.impact ? '#FFCC04' : 'rgba(255,204,4,0.3)',
+                            }}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-exxen-white/60 text-xs font-bold">{row.impact}/5</span>
+                    </div>
+                  </div>
+
+                  {/* Confidence — SVG pie chart (no glow, large) */}
+                  <div className="flex items-center justify-center px-2 py-4">
+                    {(() => {
+                      const pct = parseFloat(row.confidence.replace('%', '').split(' ')[0]);
+                      const r = 22;
+                      const circ = 2 * Math.PI * r;
+                      const filled = (pct / 100) * circ;
+                      return (
+                        <div className="relative w-20 h-20">
+                          <svg viewBox="0 0 56 56" className="w-20 h-20 -rotate-90">
+                            <circle cx="28" cy="28" r={r} fill="none" stroke="#4A4448" strokeWidth="9" />
+                            <circle
+                              cx="28" cy="28" r={r}
+                              fill="none"
+                              stroke="#FFCC04"
+                              strokeWidth="9"
+                              strokeLinecap="butt"
+                              strokeDasharray={`${filled} ${circ}`}
+                            />
+                          </svg>
+                          <span className="absolute inset-0 flex items-center justify-center text-[#FFCC04] font-black text-base leading-none">
+                            {row.confidence.split(' ')[0]}
+                          </span>
+                        </div>
+                      );
+                    })()}
+                  </div>
+
+                  {/* Effort — dot indicators (green, large) */}
+                  <div className="flex items-center justify-center px-3 py-5">
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="flex gap-1.5">
+                        {[1, 2, 3, 4, 5].map((dot) => (
+                          <div
+                            key={dot}
+                            className="w-4 h-4 rounded-full border-2 transition-all duration-200"
+                            style={{
+                              backgroundColor: dot <= row.effort ? '#4CAF50' : 'transparent',
+                              borderColor: dot <= row.effort ? '#4CAF50' : 'rgba(76,175,80,0.3)',
+                            }}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-exxen-white/60 text-xs font-bold">{row.effort}/5</span>
+                    </div>
+                  </div>
+
+                  {/* RICE Score */}
+                  <div className="flex items-center justify-center px-3 py-5">
+                    <div
+                      className="flex flex-col items-center rounded-xl px-4 py-2.5 border"
+                      style={{
+                        backgroundColor: i === 0 ? 'rgba(255,204,4,0.15)' : i === 1 ? 'rgba(255,204,4,0.1)' : 'rgba(255,204,4,0.05)',
+                        borderColor: i < 2 ? 'rgba(255,204,4,0.5)' : 'rgba(255,204,4,0.2)',
+                      }}
+                    >
+                      <span
+                        className="font-black text-lg leading-none"
+                        style={{ color: i === 0 ? '#FFCC04' : i === 1 ? '#FFD740' : '#ffffff' }}
+                      >
+                        {row.score}
+                      </span>
+                      {i === 0 && <span className="text-[#FFCC04] text-[0.55rem] tracking-widest uppercase mt-1">En Yüksek</span>}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+          </div>
+
+
+          {/* Legend */}
+          <div className="flex items-center justify-end gap-6 mt-6 flex-wrap">
+            <div className="flex items-center gap-2">
+              <div className="w-2.5 h-2.5 rounded-full bg-[#FFCC04]"></div>
+              <span className="text-exxen-white/50 text-xs">Impact / Reach / Confidence göstergesi</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2.5 h-2.5 rounded-full bg-[#4CAF50]"></div>
+              <span className="text-exxen-white/50 text-xs">Effort göstergesi (negatif faktör)</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      {/* ------------------------------------------------------------------ */}
+      {/* SCREEN 8: SIPOC MODEL */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-center relative border-t-[0.5px] border-exxen-gold/20 pt-24 pb-32 px-4 md:px-8">
+        <div className="flex flex-col items-center mb-24 relative z-20">
+          <h2 className="text-[#FFCC04] text-4xl md:text-5xl font-black tracking-widest shadow-none">
+            SIPOC Modeli
+          </h2>
+          <p className="text-exxen-white/60 text-[0.85rem] md:text-[0.95rem] mt-3 font-bold tracking-[0.1em] shadow-none uppercase">
+            Yüksek Seviye Süreç Haritası
+          </p>
+          <div className="w-10 h-1 bg-[#FFCC04] mt-5 rounded-full"></div>
+        </div>
+
+        <style dangerouslySetInnerHTML={{
+          __html: `
+          @keyframes glowPulseProcess {
+            0%, 100% {
+              box-shadow: 0 0 15px #2563eb20, 0 0 25px #2563eb10;
+            }
+            50% {
+              box-shadow: 0 0 30px #2563eb80, 0 0 50px #2563eb50;
+            }
+          }
+        `}} />
+        <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-y-16 lg:gap-6 max-w-[1500px] mx-auto w-full z-20">
+          {[
+            {
+              title: 'Tedarikçiler',
+              subtitle: '(Suppliers)',
+              color: '#FFCC04',
+              icon: (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="w-20 h-20">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+                </svg>
+              ),
+              items: ['Müşteri / Kullanıcı', 'Mevcut Teknik Altyapı', 'Ödeme Altyapısı', 'Müşteri Hizmetleri']
+            },
+            {
+              title: 'Girdiler',
+              subtitle: '(Inputs)',
+              color: '#DC2626',
+              icon: (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="w-20 h-20">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+                </svg>
+              ),
+              items: ['İptal Talebi', 'Kredi Kartı Verisi', 'Abonelik İptal Arayüzü']
+            },
+            {
+              title: 'Süreç',
+              subtitle: '(Process)',
+              color: '#2563EB',
+              icon: (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="w-20 h-20">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              ),
+              items: ['Arayış', 'Sistem reddi', 'Zorunlu çıkış', 'Harici araştırma', 'Dolaylı giriş', 'Nihai iptal']
+            },
+            {
+              title: 'Çıktılar',
+              subtitle: '(Outputs)',
+              color: '#4CAF50',
+              icon: (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="w-20 h-20">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+                </svg>
+              ),
+              items: ['Başarısız geribildirim', 'Negatif veri', 'Güven erozyonu']
+            },
+            {
+              title: 'Müşteriler',
+              subtitle: '(Customers)',
+              color: '#9CA3AF',
+              icon: (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="w-20 h-20">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+              ),
+              items: ['Mevcut Abone', 'Tüm Pazar (Potansiyel Müşteriler)']
+            }
+          ].map((col, idx) => (
+            <div
+              key={idx}
+              className={`flex flex-col flex-1 relative min-h-[500px] rounded-[32px] overflow-hidden bg-[#231F20] border-[0.5px] transition-transform duration-300 p-6 lg:p-8 ${idx === 2 ? 'scale-[1.06] z-20 hover:scale-[1.08]' : 'hover:-translate-y-2 z-10'}`}
+              style={{
+                borderColor: col.color + '60',
+                animation: idx === 2 ? 'glowPulseProcess 5s ease-in-out infinite' : 'none'
+              }}
+            >
+
+              {/* Subtle top gradient aura matching Moscow */}
+              <div
+                className="absolute top-0 left-0 right-0 h-48 opacity-[0.08] pointer-events-none"
+                style={{ background: `linear-gradient(to bottom, ${col.color}, transparent)` }}
+              />
+
+              {/* Top Section (M/S/C/W counterpart: Giant Icon + Texts) */}
+              <div className="flex flex-col items-center justify-center mb-8 border-b pb-8 relative z-10" style={{ borderColor: col.color + '20' }}>
+                <div className="flex items-center justify-center mb-6 drop-shadow-lg" style={{ color: col.color }}>
+                  {col.icon}
+                </div>
+                <h3 className="font-extrabold text-[#ffffff] text-xl lg:text-2xl tracking-widest uppercase text-center mt-2">
+                  {col.title}
+                </h3>
+                <span className="font-bold text-white/50 text-[0.65rem] lg:text-xs uppercase tracking-[0.2em] mt-3">
+                  {col.subtitle}
+                </span>
+              </div>
+
+              {/* Body Section */}
+              <div className="w-full flex-1 flex flex-col gap-5 relative z-10">
+                {col.items.map((item, i) => (
+                  <div key={i} className="flex items-start gap-3.5">
+                    <div
+                      className="w-2.5 h-2.5 rounded-full mt-[5px] shrink-0"
+                      style={{ backgroundColor: col.color }}
+                    />
+                    <span className="text-exxen-white/85 text-[0.85rem] leading-[1.6] font-bold">
+                      {item}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          ))}
+        </div>
+      </section>
+
     </main>
   );
 }
