@@ -965,6 +965,37 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ------------------------------------------------------------------ */}
+      {/* SCREEN 9: 5 NEDEN ANALİZİ */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="min-h-screen w-full snap-start flex flex-col items-center justify-start relative border-t-[0.5px] border-exxen-gold/20 pt-10 pb-10 px-4 md:px-8">
+
+        <div className="flex flex-col items-center mb-5 relative z-20">
+          <h2 className="text-[#FFCC04] text-4xl md:text-5xl font-black tracking-widest">
+            5 Neden Analizi
+          </h2>
+          <p className="text-exxen-white/60 text-[0.85rem] mt-3 font-bold tracking-[0.1em] uppercase">
+            Kök Neden Analizi · Root Cause Analysis
+          </p>
+          <div className="w-10 h-1 bg-[#FFCC04] mt-4 rounded-full"></div>
+        </div>
+
+        <div className="w-full max-w-[1200px] mx-auto mb-5 z-20">
+          <div className="border border-[#FFCC04]/35 rounded-xl px-7 py-4 flex items-start gap-4">
+            <svg className="w-5 h-5 text-[#FFCC04] mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>
+            <div>
+              <span className="text-[#FFCC04] font-black text-xs uppercase tracking-widest mr-3">Problem Tanımı</span>
+              <span className="text-exxen-white/80 text-sm font-light">Kullanıcı iptal süreci, teknik engeller ve yönlendirme hataları nedeniyle bir <span className="text-[#FFCC04] font-semibold">mağduriyet döngüsüne</span> dönüşüyor.</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="w-full max-w-[1200px] mx-auto z-20">
+          <FiveWhysDiagram />
+        </div>
+
+      </section>
+
     </main>
   );
 }
@@ -1008,6 +1039,156 @@ function TeamMemberCard({ name }: { name: string }) {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* COMPONENT: 5 NEDEN (FIVE WHYS) DIAGRAM                              */
+/* ------------------------------------------------------------------ */
+function FiveWhysDiagram() {
+  const COLORS = ['#F97316', '#DC2626', '#FFCC04', '#2563EB', '#4CAF50'];
+  const ICON_COLOR = '#FFFFFF';
+  const ICON_SCALE = 0.75;
+
+  const whys = [
+    {
+      title: '1. NEDEN',
+      q: 'Neden mağduriyet oluşuyor?',
+      a1: 'Çünkü kullanıcı iptal işlemini platform içinde tamamlayamıyor',
+      a2: 've sürecin sonunda hâlâ para çekimi devam edebiliyor.',
+    },
+    {
+      title: '2. NEDEN',
+      q: 'Neden işlem platform içinde tamamlanamıyor?',
+      a1: 'Çünkü "İptal Et" butonu teknik hata vererek kullanıcıyı',
+      a2: 'çözüm sunmadan ana sayfaya yönlendiriyor (Loop).',
+    },
+    {
+      title: '3. NEDEN',
+      q: 'Neden bu teknik hata bir "çıkmaz sokak" yaratıyor?',
+      a1: 'Çünkü arayüzde devreye girecek Alternatif Çözüm Yolu',
+      a2: '(Zotlo, canlı destek) veya şeffaf bilgilendirme metni bulunmuyor.',
+    },
+    {
+      title: '4. NEDEN',
+      q: 'Neden UI/UX ve bilgilendirme eksikliği giderilmiyor?',
+      a1: "Çünkü abonelik yönetiminin Zotlo'ya devredilmesi UX'i parçalıyor;",
+      a2: 'entegrasyon ve taraflar arası iletişim önceliklendirilmiyor.',
+    },
+    {
+      title: '5. NEDEN',
+      q: 'Neden entegrasyon ve süreç iyileştirmeleri önceliklendirilmiyor?',
+      a1: "İşletmenin odağı tamamen Kullanıcı Kazanımı üzerine kurulu;",
+      a2: 'teknik sürtünme yatırım değil, operasyonel maliyet olarak görülüyor.',
+    },
+  ];
+
+  const FILLS = [
+    'rgba(249,115,22,0.08)',
+    'rgba(220,38,38,0.08)',
+    'rgba(255,204,4,0.08)',
+    'rgba(37,99,235,0.08)',
+    'rgba(76,175,80,0.08)',
+  ];
+
+  const VW = 1240;
+  const VH = 570;
+  const FCX = 238;
+  const HTOP = 228;
+  const LH = 112;
+  const SY = 6;
+  const STEP = HTOP / 5;
+  const TX = 530;
+
+  function renderIcon(i: number, cx: number, cy: number) {
+    const s = ICON_SCALE;
+    if (i === 0) {
+      return (
+        <g transform={`translate(${cx},${cy}) scale(${s})`} filter="url(#iconGlow)">
+          <circle cx="0" cy="-14" r="9" fill={ICON_COLOR} />
+          <path d="M-14,4 Q-14,-6 0,-6 Q14,-6 14,4 L14,18 L-14,18 Z" fill={ICON_COLOR} />
+        </g>
+      );
+    }
+    if (i === 1) {
+      return (
+        <g transform={`translate(${cx},${cy}) scale(${s})`} filter="url(#iconGlow)">
+          <line x1="-13" y1="-13" x2="13" y2="13" stroke={ICON_COLOR} strokeWidth="5.5" strokeLinecap="square" />
+          <line x1="13" y1="-13" x2="-13" y2="13" stroke={ICON_COLOR} strokeWidth="5.5" strokeLinecap="square" />
+        </g>
+      );
+    }
+    if (i === 2) {
+      return (
+        <text x={cx} y={cy + 9} textAnchor="middle" fill={ICON_COLOR}
+          fontSize="26" fontWeight="900" fontFamily="'Courier New', Courier, monospace" letterSpacing="3"
+          filter="url(#iconGlow)">
+          404
+        </text>
+      );
+    }
+    if (i === 3) {
+      return (
+        <g transform={`translate(${cx},${cy}) scale(${s})`} filter="url(#iconGlow)">
+          <path d="M-15,-6 Q-17,-22 0,-22 Q17,-22 15,-6 L15,13 L-15,13 Z" fill={ICON_COLOR} />
+          <rect x="-6" y="-26" width="12" height="8" rx="4" fill={ICON_COLOR} />
+          <circle cx="0" cy="18" r="6.5" fill={ICON_COLOR} />
+        </g>
+      );
+    }
+    return (
+      <g transform={`translate(${cx},${cy}) scale(${s})`} filter="url(#iconGlow)">
+        <path d="M-13,-4 Q-15,-18 0,-18 Q15,-18 13,-4 L13,11 L-13,11 Z" fill={ICON_COLOR} />
+        <rect x="-5" y="-22" width="10" height="7" rx="3.5" fill={ICON_COLOR} />
+        <circle cx="0" cy="15" r="5.5" fill={ICON_COLOR} />
+        <circle cx="18" cy="-17" r="10" fill="#231F20" stroke={COLORS[4]} strokeWidth="2" />
+        <text x="18" y="-12" textAnchor="middle" fill={COLORS[4]} fontSize="12" fontWeight="900" fontFamily="Inter,sans-serif">₺</text>
+      </g>
+    );
+  }
+
+  return (
+    <div className="w-full">
+      <svg viewBox={`0 0 ${VW} ${VH}`} className="w-full h-auto" style={{ background: 'transparent' }}>
+        <defs>
+          <filter id="iconGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feFlood floodColor="#FFFFFF" floodOpacity="0.55" result="color" />
+            <feComposite in="color" in2="blur" operator="in" result="glow" />
+            <feMerge>
+              <feMergeNode in="glow" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        {whys.map((why, i) => {
+          const tly = SY + i * LH;
+          const bly = SY + (i + 1) * LH;
+          const tlx = FCX - HTOP + i * STEP;
+          const trx = FCX + HTOP - i * STEP;
+          const isLast = i === 4;
+          const blx = isLast ? FCX : tlx + STEP;
+          const brx = isLast ? FCX : trx - STEP;
+          const cy = (tly + bly) / 2;
+          const connX = (trx + brx) / 2 + 3;
+          const pts = isLast
+            ? `${tlx},${tly} ${trx},${tly} ${FCX},${bly}`
+            : `${tlx},${tly} ${trx},${tly} ${brx},${bly} ${blx},${bly}`;
+
+          return (
+            <g key={i}>
+              <polygon points={pts} fill={FILLS[i]} stroke={COLORS[i]} strokeWidth="2.5" strokeLinejoin="round" />
+              {renderIcon(i, FCX, cy)}
+              <line x1={connX} y1={cy} x2={TX - 16} y2={cy} stroke={COLORS[i]} strokeWidth="1.8" opacity="0.75" strokeDasharray="5,3" />
+              <circle cx={TX - 16} cy={cy} r="4" fill={COLORS[i]} opacity="0.95" />
+              <text x={TX} y={tly + 22} fill={COLORS[i]} fontSize="16" fontWeight="900" fontFamily="Inter,sans-serif" letterSpacing="0.08em">{why.title}</text>
+              <text x={TX} y={tly + 50} fill="rgba(255,255,255,0.97)" fontSize="19" fontWeight="700" fontFamily="Inter,sans-serif">{why.q}</text>
+              <text x={TX} y={tly + 74} fill="rgba(255,255,255,0.68)" fontSize="16" fontFamily="Inter,sans-serif">{why.a1}</text>
+              <text x={TX} y={tly + 94} fill="rgba(255,255,255,0.68)" fontSize="16" fontFamily="Inter,sans-serif">{why.a2}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
 /* ------------------------------------------------------------------ */
 /* COMPONENT: STRATEGIC CARD */
 /* ------------------------------------------------------------------ */
